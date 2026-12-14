@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Food Smart – Order Your Produce Bag</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">CFS</div>
+        <div>
+          <div class="brand-title">Community Food Smart</div>
+          <div class="brand-sub">Fresh Produce Bag Ordering &bull; Fredericton &amp; Area</div>
+        </div>
+      </div>
+      <div class="price-pill">$15.00 / Produce Bag</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="stepper" aria-label="Order steps">
+      <div id="step-ind-1" class="step-item active">
+        <span class="step-num">1</span>
+        <span>Choose Distributor</span>
+      </div>
+      <div class="step-sep"></div>
+      <div id="step-ind-2" class="step-item">
+        <span class="step-num">2</span>
+        <span>Payment &amp; Details</span>
+      </div>
+      <div class="step-sep"></div>
+      <div id="step-ind-3" class="step-item">
+        <span class="step-num">3</span>
+        <span>Order Confirmed</span>
+      </div>
+    </nav>
+
+    <!-- SCREEN 1: Searchable Distributor List -->
+    <section id="screen-1">
+      <div class="hero-banner">
+        <div>
+          <h1>Order a Fresh Produce Bag</h1>
+          <p>Select a local distributor near you, choose how many bags you want, and pick your pickup time.</p>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <input
+          id="search-distributor"
+          class="search-input"
+          type="search"
+          placeholder="Search distributor by name, neighbourhood, or street (e.g. Christ Church, MCAF, Greener Village)..."
+          aria-label="Search distributors"
+        />
+      </div>
+
+      <div id="distributor-grid" class="grid"></div>
+      <div id="empty-search" class="panel hidden">
+        <strong>No distributors match your search.</strong> Try searching "Christ Church", "MCAF", or "Greener Village".
+      </div>
+    </section>
+
+    <!-- SCREEN 2: Payment & Buyer Details -->
+    <section id="screen-2" class="hidden">
+      <div style="margin-bottom: 14px;">
+        <button type="button" id="back-to-step-1" class="btn btn-secondary btn-sm">&larr; Back to Distributors</button>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h2 style="margin-top: 0;">Payment &amp; Pickup Details</h2>
+
+          <div class="meta-label" style="margin-bottom: 8px;">Select Payment Method</div>
+          <div id="payment-tabs" class="pay-tabs"></div>
+
+          <div id="interac-instructions" class="notice">
+            <div class="notice-title">Important: Send Interac e-Transfer First</div>
+            <p style="margin: 0 0 8px;">
+              You must first send your Interac e-Transfer to the email below, then enter your
+              <strong>Interac Reference Number</strong> and <strong>Date of Transfer</strong> in this form.
+            </p>
+            <div class="interac-box">
+              <span id="interac-email-text" class="interac-email"></span>
+              <button type="button" id="copy-interac-btn" class="btn btn-secondary btn-sm">Copy Email</button>
+            </div>
+          </div>
+
+          <div id="cash-instructions" class="notice warn hidden">
+            <div class="notice-title">Cash Deposit Instructions</div>
+            <p id="cash-instructions-text" style="margin: 0;"></p>
+          </div>
+
+          <form id="order-form" novalidate>
+            <div id="interac-fields" class="form-grid" style="margin-bottom: 14px;">
+              <div class="field">
+                <label for="input-ref-number">Interac Reference Number <span class="req">*</span></label>
+                <input id="input-ref-number" class="input" type="text" placeholder="e.g. C1A8492031" />
+              </div>
+              <div class="field">
+                <label for="input-transfer-date">Date of Transfer <span class="req">*</span></label>
+                <input id="input-transfer-date" class="input" type="date" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field full">
+                <label for="input-name">Full Name <span class="req">*</span></label>
+                <input id="input-name" class="input" type="text" placeholder="e.g. Jordan Taylor" required />
+              </div>
+
+              <div class="field">
+                <label for="input-email">Email Address <span class="req">*</span></label>
+                <input id="input-email" class="input" type="email" placeholder="jordan@example.com" required />
+              </div>
+
+              <div class="field">
+                <label for="input-phone">Phone Number <span class="req">*</span></label>
+                <input id="input-phone" class="input" type="tel" placeholder="(506) 555-0142" required />
+              </div>
+
+              <div class="field full">
+                <label for="input-pickup-slot">Selected Time to Pickup <span class="req">*</span></label>
+                <select id="input-pickup-slot" class="select" required></select>
+              </div>
+            </div>
+
+            <div id="form-error" class="error-text hidden"></div>
+
+            <div style="margin-top: 18px;">
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Complete Order</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="panel">
+          <h3 style="margin-top: 0;">Order Summary</h3>
+          <div class="summary-row">
+            <span class="meta-label">Distributor</span>
+            <strong id="s2-dist-name"></strong>
+          </div>
+          <div class="summary-row">
+            <span class="meta-label">Location</span>
+            <span style="text-align: right;">
+              <span id="s2-dist-address"></span><br />
+              <a id="s2-dist-map" class="map-link" href="#" target="_blank" rel="noopener">View on Map &#8599;</a>
+            </span>
+          </div>
+          <div class="summary-row">
+            <span class="meta-label">Order Deadline</span>
+            <span id="s2-deadline" style="text-align: right;"></span>
+          </div>
+          <div class="summary-row">
+            <span class="meta-label">Pickup Date</span>
+            <strong id="s2-pickup-date"></strong>
+          </div>
+          <div class="summary-row">
+            <span class="meta-label">Quantity</span>
+            <strong id="s2-bags"></strong>
+          </div>
+          <div class="summary-row">
+            <span class="meta-label">Total</span>
+            <strong id="s2-total" style="font-size: 1.15rem; color: var(--primary);"></strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Order Successful -->
+    <section id="screen-3" class="hidden">
+      <div class="panel" style="max-width: 680px; margin: 0 auto;">
+        <div class="success-icon">&#10003;</div>
+        <h2 style="margin: 0 0 6px;">Order Successful!</h2>
+        <p style="margin: 0 0 18px; color: var(--muted);">
+          Your Community Food Smart order has been submitted. Save or send your confirmation email below with your confirmed pickup time.
+        </p>
+
+        <div class="summary-row">
+          <span class="meta-label">Order Reference</span>
+          <strong id="c-order-id"></strong>
+        </div>
+        <div class="summary-row">
+          <span class="meta-label">Buyer</span>
+          <span id="c-name"></span>
+        </div>
+        <div class="summary-row">
+          <span class="meta-label">Distributor</span>
+          <span id="c-dist"></span>
+        </div>
+        <div class="summary-row">
+          <span class="meta-label">Pickup Address</span>
+          <span id="c-address" style="text-align: right;"></span>
+        </div>
+        <div class="summary-row">
+          <span class="meta-label">Confirmed Pickup Date &amp; Time</span>
+          <strong id="c-pickup-datetime" style="color: var(--primary);"></strong>
+        </div>
+        <div class="summary-row">
+          <span class="meta-label">Bags &amp; Total</span>
+          <span id="c-bags"></span>
+        </div>
+        <div class="summary-row">
+          <span class="meta-label">Payment</span>
+          <span id="c-payment" style="text-align: right;"></span>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;">
+          <a id="c-email-link" href="#" class="btn btn-primary">
+            Open Confirmation Email Link (with Confirmed Pickup Time)
+          </a>
+          <button type="button" id="toggle-email-preview" class="btn btn-secondary">
+            Preview Email Content
+          </button>
+          <button type="button" id="place-another-btn" class="btn btn-secondary">
+            Place Another Order
+          </button>
+        </div>
+
+        <div id="c-email-preview" class="email-preview hidden">
+          <div style="font-weight: 700; margin-bottom: 6px;">Email Confirmation Preview</div>
+          <pre id="c-email-preview-body" style="margin: 0; white-space: pre-wrap; font-family: inherit;"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
